@@ -150,7 +150,7 @@
     .lamp .pole { position: absolute; left: 47%; width: 6%; top: 26%; bottom: 4%; background: linear-gradient(90deg, #8c6a2a, #e8cb7a, #8c6a2a); }
     .lamp .base { position: absolute; left: 22%; right: 22%; bottom: 0; height: 5%; border-radius: 50%; background: radial-gradient(#e8cb7a, #6b4f1c); }
 
-    .plant { --x: 132; --y: 38; --w: 22; --h: 40; }
+    .plant { --x: 26; --y: 47; --w: 15; --h: 25; }
     .plant .pot {
       position: absolute; left: 24%; right: 24%; bottom: 0; height: 30%;
       background: linear-gradient(90deg, #8d3f22, #c4673d 45%, #7a341b);
@@ -467,6 +467,43 @@
     .nosignal{font-size:5.4cqw}.vcr .clock{color:#8fe6d0;text-shadow:0 0 1cqw rgba(143,230,208,.7)}
     .sound{font-size:4.4cqw;background:rgba(10,14,20,.85);border-color:#bdf2e3;color:#bdf2e3}
 
+    /* ---------- Christmas ---------- */
+    .tree { --x: 127; --y: 33; --w: 26; --h: 45; z-index: 1; }
+    .tree .tier {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      background: linear-gradient(90deg, #142a1d, #24442f 45%, #18301f);
+    }
+    .tree .tier:nth-of-type(1) { top: 6%; width: 52%; height: 30%; }
+    .tree .tier:nth-of-type(2) { top: 22%; width: 74%; height: 34%; }
+    .tree .tier:nth-of-type(3) { top: 42%; width: 96%; height: 40%; }
+    .tree .trunk { position: absolute; left: 45%; width: 10%; top: 80%; height: 10%; background: #2e2116; }
+    .tree .skirt { position: absolute; left: 22%; right: 22%; bottom: 0; height: 8%; border-radius: 50% 50% 0 0; background: #7a2e22; }
+    .tree .star {
+      position: absolute; left: 50%; top: 0; width: 14cqw; aspect-ratio: 1; transform: translate(-50%, -30%);
+      background: #f3e2b4; filter: drop-shadow(0 0 3cqw rgba(255, 224, 150, 0.9));
+      clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .tree em, .lights em {
+      position: absolute; width: 4cqw; aspect-ratio: 1; border-radius: 50%;
+      background: var(--c); box-shadow: 0 0 2cqw 0.6cqw var(--c);
+    }
+    .tree em { left: var(--x); top: var(--y); }
+    .tree .orn { width: 6cqw; box-shadow: inset -1cqw -1cqw 0 rgba(0, 0, 0, 0.35); }
+    .lights { --x: -100; --y: 2.6; --w: 360; --h: 4; z-index: 1; }
+    .lights::before { /* draped wire */
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 100% at 50% 0, transparent 70%, #0c0e12 72% 80%, transparent 82%) 0 0 / calc(8 * var(--u)) 100% repeat-x;
+    }
+    .lights em { width: calc(0.9 * var(--u)); top: 70%; left: calc(var(--i) * 8 * var(--u) + 3.55 * var(--u)); box-shadow: 0 0 calc(1.2 * var(--u)) calc(0.3 * var(--u)) var(--c); }
+    .wreath {
+      position: absolute; left: 50%; top: 18%; width: 46%; aspect-ratio: 1; transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, transparent 38%, #1d3a27 40% 64%, transparent 66%), radial-gradient(circle, transparent 36%, #2b4a37 44% 60%, transparent 70%);
+    }
+    .wreath::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: 26%; height: 16%; transform: translateX(-50%); background: #a8463a; clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 50% 55%, 0 100%); }
+    .wreath::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 20% 30%, #a8463a 0 4%, transparent 5%), radial-gradient(circle at 80% 22%, #a8463a 0 4%, transparent 5%), radial-gradient(circle at 88% 62%, #e6d6b0 0 3.5%, transparent 4.5%), radial-gradient(circle at 12% 70%, #e6d6b0 0 3.5%, transparent 4.5%); }
+
     /* ---------- Portrait: rearrange onto a 100 x 216 stage (fills a 390 x 844 phone) ---------- */
     @media (max-aspect-ratio: 5/6) {
       :root { --u: min(100vw / 100, 1dvh * 100 / 216); }
@@ -477,7 +514,9 @@
       .floor { top: calc(116 * var(--u)); }
       .window { --x: 6; --y: 14; --w: 30; --h: 26; }
       .art { --x: 62; --y: 16; --w: 30; --h: 22; }
-      .lamp, .plant { display: none; }
+      .lamp, .plant, .art { display: none; }
+      .tree { --x: 64; --y: 14; --w: 40; --h: 104; }
+      .lights { --y: 6; }
       .tv { --x: 6; --y: 50; --w: 88; --h: 72.3; }
       .ears i { height: 18cqw; }
       .stand { --x: 4; --y: 119; --w: 92; --h: 22; }
@@ -504,7 +543,7 @@
     <div class="wall" aria-hidden="true"></div>
     <div class="floor" aria-hidden="true"></div>
 
-    <div class="o window" aria-hidden="true"><div class="pane"></div><div class="sill"></div></div>
+    <div class="o window" aria-hidden="true"><div class="pane"></div><div class="sill"></div><div class="wreath"></div></div>
 
     <div class="o art" aria-hidden="true">
       <div class="frame">
@@ -519,6 +558,8 @@
       </div>
     </div>
 
+    <div class="o lights" aria-hidden="true"><em style="--i:0;--c:#e05a47"></em><em style="--i:1;--c:#f3d27a"></em><em style="--i:2;--c:#8fe6d0"></em><em style="--i:3;--c:#f4efe6"></em><em style="--i:4;--c:#e05a47"></em><em style="--i:5;--c:#f3d27a"></em><em style="--i:6;--c:#8fe6d0"></em><em style="--i:7;--c:#f4efe6"></em><em style="--i:8;--c:#e05a47"></em><em style="--i:9;--c:#f3d27a"></em><em style="--i:10;--c:#8fe6d0"></em><em style="--i:11;--c:#f4efe6"></em><em style="--i:12;--c:#e05a47"></em><em style="--i:13;--c:#f3d27a"></em><em style="--i:14;--c:#8fe6d0"></em><em style="--i:15;--c:#f4efe6"></em><em style="--i:16;--c:#e05a47"></em><em style="--i:17;--c:#f3d27a"></em><em style="--i:18;--c:#8fe6d0"></em><em style="--i:19;--c:#f4efe6"></em><em style="--i:20;--c:#e05a47"></em><em style="--i:21;--c:#f3d27a"></em><em style="--i:22;--c:#8fe6d0"></em><em style="--i:23;--c:#f4efe6"></em><em style="--i:24;--c:#e05a47"></em><em style="--i:25;--c:#f3d27a"></em><em style="--i:26;--c:#8fe6d0"></em><em style="--i:27;--c:#f4efe6"></em><em style="--i:28;--c:#e05a47"></em><em style="--i:29;--c:#f3d27a"></em><em style="--i:30;--c:#8fe6d0"></em><em style="--i:31;--c:#f4efe6"></em><em style="--i:32;--c:#e05a47"></em><em style="--i:33;--c:#f3d27a"></em><em style="--i:34;--c:#8fe6d0"></em><em style="--i:35;--c:#f4efe6"></em><em style="--i:36;--c:#e05a47"></em><em style="--i:37;--c:#f3d27a"></em><em style="--i:38;--c:#8fe6d0"></em><em style="--i:39;--c:#f4efe6"></em><em style="--i:40;--c:#e05a47"></em><em style="--i:41;--c:#f3d27a"></em><em style="--i:42;--c:#8fe6d0"></em><em style="--i:43;--c:#f4efe6"></em><em style="--i:44;--c:#e05a47"></em></div>
+<div class="o tree" aria-hidden="true"><i class="tier"></i><i class="tier"></i><i class="tier"></i><span class="trunk"></span><span class="skirt"></span><span class="star"></span><em style="--x:30%;--y:30%;--c:#f3d27a"></em><em style="--x:56%;--y:40%;--c:#e05a47"></em><em style="--x:42%;--y:52%;--c:#8fe6d0"></em><em style="--x:24%;--y:62%;--c:#f4efe6"></em><em style="--x:64%;--y:58%;--c:#f3d27a"></em><em style="--x:50%;--y:68%;--c:#e05a47"></em><em style="--x:14%;--y:76%;--c:#8fe6d0"></em><em style="--x:36%;--y:74%;--c:#f3d27a"></em><em style="--x:78%;--y:74%;--c:#f4efe6"></em><em style="--x:60%;--y:78%;--c:#8fe6d0"></em><em style="--x:46%;--y:20%;--c:#f4efe6"></em><em class="orn" style="--x:38%;--y:40%;--c:#a8463a"></em><em class="orn" style="--x:58%;--y:50%;--c:#e6d6b0"></em><em class="orn" style="--x:30%;--y:66%;--c:#3e5f78"></em><em class="orn" style="--x:70%;--y:68%;--c:#a8463a"></em><em class="orn" style="--x:46%;--y:78%;--c:#e6d6b0"></em></div>
     <div class="o lamp" aria-hidden="true"><div class="shade"></div><div class="pole"></div><div class="base"></div></div>
 
     <div class="o plant" aria-hidden="true">
@@ -594,7 +635,7 @@
     /* =====================  CONFIG  =====================
        Paste your YouTube playlist ID here. It's the part after "list=" in the
        playlist URL, e.g. https://www.youtube.com/playlist?list=PLxxxxxxxx */
-    var PLAYLIST_ID = "PASTE_PLAYLIST_ID_HERE";
+    var PLAYLIST_ID = "PLrMFSx8niZy4MLDUlKF_7Q7znjLxnptCE";
     var SHUFFLE = true;
     /* ==================================================== */
 
