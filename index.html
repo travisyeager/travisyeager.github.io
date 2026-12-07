@@ -2,648 +2,122 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Travis Yeager</title>
-  <meta name="description" content="Travis Yeager. Pull up a couch, the TV's on.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travis Yeager's Home Page</title>
+  <meta name="description" content="Travis Yeager's home page. Under construction. Nothing here yet.">
   <link rel="canonical" href="https://travisyeager.com/">
-  <meta property="og:title" content="Travis Yeager">
-  <meta property="og:description" content="Pull up a couch, the TV's on.">
+  <meta property="og:title" content="Travis Yeager's Home Page">
+  <meta property="og:description" content="Under construction. Nothing here yet.">
   <meta property="og:url" content="https://travisyeager.com/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#12151c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='44' rx='8' fill='%23222'/%3E%3Crect x='10' y='16' width='36' height='32' rx='6' fill='%235fb3a7'/%3E%3Ccircle cx='53' cy='24' r='3' fill='%23999'/%3E%3Ccircle cx='53' cy='34' r='3' fill='%23999'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#000018">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 61,32 32,61 3,32' fill='%23ffd400' stroke='%23111' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='30' fill='%23111'%3E!%3C/text%3E%3C/svg%3E">
   <style>
-    /*
-      Layout: one "stage" holds the room, sized like object-fit: contain.
-      Every object is placed in stage units (--u). Landscape stage = 160 x 100 units,
-      portrait stage = 100 x 170 units. Wall, floor and couch arms run past the stage
-      edges so any leftover viewport space is still room, never empty page.
-    */
-    :root {
-      --wood-1: #6a4327;
-      --wood-2: #573520;
-      --oak: #b07a45;
-      --oak-dark: #7c5230;
-      --plastic: #1e1e21;
-      --carpet: #9b8a70;
-      --phosphor: #9fe3cf;
-      --vt: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-      --u: min(1dvh, 100vw / 160);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    * { box-sizing: border-box; }
     body {
-      overflow: hidden;
-      background: #3b2414;
-      color: #f2e8d8;
-      font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0; color: #fff; font: 16px/1.4 "Times New Roman", Times, serif;
+      background-color: #000018;
+      background-image:
+        radial-gradient(1px 1px at 12px 18px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 61px 44px, #ccf 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 33px 77px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 88px 9px, #aaf 50%, transparent 51%),
+        radial-gradient(1px 1px at 79px 86px, #fff 50%, transparent 51%);
+      background-size: 100px 100px;
     }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #ffd36a; outline-offset: 4px; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-
-    .room { position: fixed; inset: 0; overflow: hidden; } /* clips the oversized wall/floor so mobile layout viewport can't grow */
-    .stage {
-      position: absolute;
-      left: 50%; bottom: 0;
-      width: calc(160 * var(--u));
-      height: calc(100 * var(--u));
-      transform: translateX(-50%);
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px; text-align: center; }
+    .tape {
+      height: 22px; border: 2px solid #000;
+      background: repeating-linear-gradient(-45deg, #ffd400 0 16px, #111 16px 32px);
+      background-size: 45px 45px; animation: crawl 1.2s linear infinite;
     }
-    .o {
-      position: absolute;
-      left: calc(var(--x) * var(--u));
-      top: calc(var(--y) * var(--u));
-      width: calc(var(--w) * var(--u));
-      height: calc(var(--h) * var(--u));
-      container-type: size;
+    @keyframes crawl { to { background-position: 45px 0; } }
+    h1 {
+      font: bold clamp(28px, 7vw, 44px)/1.05 Arial Black, Arial, sans-serif; margin: 18px 0 6px;
+      color: #ffd400; text-shadow: 3px 3px 0 #c00, 6px 6px 0 #000;
     }
-
-    /* ---------- Room shell ---------- */
-    .wall {
-      position: absolute;
-      left: -100vw; right: -100vw; top: -100vh;
-      bottom: calc(100% - 68 * var(--u));
-      background:
-        radial-gradient(ellipse calc(40 * var(--u)) calc(50 * var(--u)) at calc(100vw + 11 * var(--u)) calc(100vh + 24 * var(--u)), rgba(255, 196, 110, 0.32), transparent 70%),
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0 2px, rgba(255, 220, 170, 0.06) 2px 4px, transparent 4px calc(10 * var(--u))),
-        repeating-linear-gradient(90deg, transparent 0 7px, rgba(0, 0, 0, 0.05) 7px 9px, transparent 9px 17px, rgba(255, 255, 255, 0.025) 17px 19px),
-        linear-gradient(180deg, var(--wood-2), var(--wood-1) 55%, var(--wood-2));
-    }
-    .wall::after { /* popcorn ceiling */
-      content: ""; position: absolute; left: 0; right: 0; top: 0;
-      height: calc(100vh + 2 * var(--u));
-      background:
-        radial-gradient(circle at 40% 40%, rgba(0, 0, 0, 0.07) 0 1px, transparent 1.6px) 0 0 / 5px 5px,
-        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.6px) 0 0 / 7px 6px,
-        linear-gradient(180deg, #cfc6b4, #e3dccb);
-    }
-    .wall::before { /* crown molding */
-      content: ""; position: absolute; left: 0; right: 0;
-      top: calc(100vh + 2 * var(--u)); height: calc(2.2 * var(--u));
-      background: linear-gradient(#2a180c, #4a2d18 40%, #2a180c);
-      box-shadow: 0 calc(0.6 * var(--u)) calc(1.2 * var(--u)) rgba(0, 0, 0, 0.45);
-    }
-    .floor {
-      position: absolute;
-      left: -100vw; right: -100vw; bottom: -100vh;
-      top: calc(68 * var(--u));
-      background:
-        radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.06) 0 1px, transparent 1.5px) 0 0 / 5px 5px,
-        radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.10) 0 1px, transparent 1.5px) 0 0 / 4px 4px,
-        linear-gradient(180deg, #6e604c, var(--carpet) 30%, #a8977c);
-      border-top: calc(1.6 * var(--u)) solid #3a2312; /* baseboard */
-    }
-
-    /* ---------- Wall dressing ---------- */
-    .window { --x: 21; --y: 11; --w: 24; --h: 38; }
-    .window .pane {
-      position: absolute; inset: 0;
-      border: 1.4cqw solid #e9e1d0;
-      box-shadow: 0 0 0 0.8cqw #cfc4ae, 0 1cqw 3cqw rgba(0, 0, 0, 0.45);
-      background:
-        repeating-linear-gradient(180deg, #efe9dc 0 3.2cqh, #b9b09d 3.2cqh 3.6cqh, rgba(0, 0, 0, 0.18) 3.6cqh 4cqh),
-        #efe9dc;
-    }
-    .window .pane::before { /* daylight leaking between slats */
-      content: ""; position: absolute; inset: 0;
-      background: repeating-linear-gradient(180deg, transparent 0 3.2cqh, rgba(255, 240, 200, 0.9) 3.2cqh 3.5cqh, transparent 3.5cqh 4cqh);
-      mix-blend-mode: screen; opacity: 0.6;
-    }
-    .window .pane::after { /* pull cord */
-      content: ""; position: absolute; right: 8%; top: 0; width: 0.6cqw; height: 70%;
-      background: #d9cfbb;
-    }
-    .window .sill {
-      position: absolute; left: -6%; right: -6%; bottom: -5%; height: 5%;
-      background: linear-gradient(#efe7d6, #c9bea7);
-      box-shadow: 0 1cqw 2cqw rgba(0, 0, 0, 0.4);
-    }
-
-    .art { --x: 122; --y: 13; --w: 26; --h: 20; }
-    .art .frame {
-      position: absolute; inset: 0;
-      border: 2.4cqw solid #c8a25a;
-      outline: 0.6cqw solid #8d6c33;
-      box-shadow: 0 1.5cqw 4cqw rgba(0, 0, 0, 0.5);
-      background: #f1ead9;
-      padding: 5cqw;
-    }
-    .art svg { width: 100%; height: 100%; display: block; }
-
-    .lamp { --x: 5; --y: 18; --w: 12; --h: 54; }
-    .lamp .shade {
-      position: absolute; left: 0; right: 0; top: 0; height: 26%;
-      background: linear-gradient(90deg, #d9c39b, #fbedcc 45%, #cdb68c);
-      clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
-    }
-    .lamp .shade::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8%;
-      background: rgba(255, 220, 150, 0.9); filter: blur(2px);
-    }
-    .lamp .pole { position: absolute; left: 47%; width: 6%; top: 26%; bottom: 4%; background: linear-gradient(90deg, #8c6a2a, #e8cb7a, #8c6a2a); }
-    .lamp .base { position: absolute; left: 22%; right: 22%; bottom: 0; height: 5%; border-radius: 50%; background: radial-gradient(#e8cb7a, #6b4f1c); }
-
-    .plant { --x: 26; --y: 47; --w: 15; --h: 25; }
-    .plant .pot {
-      position: absolute; left: 24%; right: 24%; bottom: 0; height: 30%;
-      background: linear-gradient(90deg, #8d3f22, #c4673d 45%, #7a341b);
-      clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
-    }
-    .plant .leaf {
-      position: absolute; left: 50%; bottom: 26%;
-      width: 18%; height: 46%;
-      background: linear-gradient(90deg, #2f5a2b, #4f8a42 50%, #2a4f26);
-      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
-      transform-origin: 50% 100%;
-      transform: translateX(-50%) rotate(var(--r));
-    }
-
-    /* ---------- TV stand ---------- */
-    .stand { --x: 46; --y: 56; --w: 68; --h: 22; }
-    .stand .top {
-      position: absolute; left: 0; right: 0; top: 0; height: 8%;
-      background: linear-gradient(#c48d55, var(--oak));
-    }
-    .stand .body {
-      position: absolute; left: 1.5%; right: 1.5%; top: 8%; bottom: 0;
-      background:
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 3px, transparent 3px 9px),
-        linear-gradient(var(--oak), var(--oak-dark));
-      box-shadow: 0 2cqw 4cqw rgba(0, 0, 0, 0.5);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; padding: 2.5cqw;
-    }
-    .stand .bay {
-      background: #1a110a;
-      box-shadow: inset 0 1cqw 2cqw rgba(0, 0, 0, 0.8);
-      position: relative;
-      display: flex; align-items: flex-end; justify-content: center; gap: 1cqw;
-      padding: 0 2cqw 1.2cqw;
-    }
-    .vcr {
-      width: 100%; height: 48%;
-      background: linear-gradient(#3a3a3e, #232326);
-      border-radius: 0.6cqw;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 2.4cqw;
-    }
-    .vcr .slot { width: 46%; height: 26%; background: #0c0c0d; border-radius: 0.4cqw; box-shadow: inset 0 0.3cqw 0 #000, 0 0.2cqw 0 #4a4a4f; }
-    .vcr .clock {
-      font: 3.6cqw/1 var(--vt);
-      color: #5ef2a5;
-      background: #0b1410;
-      padding: 0.3cqw 1cqw;
-      text-shadow: 0 0 1cqw rgba(94, 242, 165, 0.8);
-      animation: blink 1s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    /* ---------- The TV ---------- */
-    .tv { --x: 52; --y: 11; --w: 56; --h: 46; z-index: 2; }
-    .ears { position: absolute; left: 50%; bottom: 100%; width: 0; height: 0; }
-    .ears i {
-      position: absolute; bottom: 0; left: 0;
-      width: 0.8cqw; height: 34cqw;
-      background: linear-gradient(90deg, #888, #eee, #888);
-      transform-origin: 50% 100%;
-      border-radius: 1cqw;
-    }
-    .ears i:nth-child(1) { transform: rotate(-32deg); }
-    .ears i:nth-child(2) { transform: rotate(24deg); }
-    .ears b { position: absolute; left: -7cqw; bottom: -1cqw; width: 14cqw; height: 4cqw; border-radius: 50% 50% 0 0; background: #2a2a2d; }
-    .cab {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 12%),
-        linear-gradient(160deg, #2c2c30, var(--plastic) 50%, #141416);
-      border-radius: 5cqw 5cqw 3cqw 3cqw;
-      box-shadow: inset 0 0 0 0.4cqw rgba(255, 255, 255, 0.04), 0 3cqw 6cqw rgba(0, 0, 0, 0.6);
-    }
-    .bezel {
-      position: absolute; left: 4.5%; top: 6%; width: 75%; height: 81%;
-      border-radius: 5cqw;
-      background: linear-gradient(#0d0d0e, #1a1a1c);
-      box-shadow: inset 0 0.8cqw 1.5cqw rgba(0, 0, 0, 0.9), 0 0.4cqw 0 rgba(255, 255, 255, 0.06);
-      padding: 3cqw;
-    }
-    .screen {
-      position: relative; width: 100%; height: 100%;
-      overflow: hidden;
-      border-radius: 14% / 18%;
-      background: #050605;
-      box-shadow: 0 0 0 0.5cqw #000;
-      isolation: isolate;
-    }
-    .screen .yt { position: absolute; inset: 0; }
-    .screen .yt iframe, .screen .yt > div {
-      /* 16:9 player stretched over a 4:3 tube crops the pillarbox bars old uploads usually have */
-      position: absolute; top: 0; left: 50%;
-      height: 100%; width: 133.34%;
-      transform: translateX(-50%);
-      border: 0;
-      pointer-events: none;
-    }
-    .snow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; opacity: 0.9; transition: opacity 0.25s; }
-    .screen.live .snow { opacity: 0; }
-    .screen.flick .snow { opacity: 0.9; transition: none; }
-    .glass {
-      position: absolute; inset: 0; pointer-events: none; z-index: 3;
-      background:
-        repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
-        radial-gradient(ellipse 120% 100% at 30% 15%, rgba(255, 255, 255, 0.16), transparent 40%),
-        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
-    }
-    .osd {
-      position: absolute; z-index: 4; top: 6%; right: 8%;
-      font: 7cqw/1 var(--vt); color: #7dff9a;
-      text-shadow: 0 0 1cqw #3f3, 0.3cqw 0.3cqw 0 #000;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-    .osd.hide { opacity: 0; }
-    .nosignal {
-      position: absolute; z-index: 4; inset: 0; display: none;
-      place-items: center; align-content: center; gap: 2cqw;
-      font: 6cqw/1 var(--vt); color: #fff; text-shadow: 0.3cqw 0.3cqw 0 #000; letter-spacing: 0.1em;
-      pointer-events: none;
-    }
-    .nosignal small { font-size: 4.4cqw; letter-spacing: 0.05em; text-shadow: 1px 1px 0 #000, 0 0 2cqw #000; }
-    .screen.nosig .nosignal { display: grid; }
-    .sound {
-      position: absolute; z-index: 5; left: 50%; bottom: 9%;
-      transform: translateX(-50%);
-      font: 5cqw/1 var(--vt); letter-spacing: 0.06em;
-      color: #fff; background: rgba(0, 0, 160, 0.85);
-      padding: 1.6cqw 3cqw 1.2cqw;
-      border: 0.4cqw solid #fff;
-      white-space: nowrap;
-    }
-    .sound[hidden] { display: none; }
-    .screen.off .yt, .screen.off .snow, .screen.off .osd, .screen.off .sound, .screen.off .nosignal { visibility: hidden; }
-    .screen::after { /* power-off collapse line */
-      content: ""; position: absolute; left: 50%; top: 50%; z-index: 6;
-      width: 100%; height: 100%; background: #e8fff8; opacity: 0;
-      transform: translate(-50%, -50%) scale(1, 1); pointer-events: none;
-    }
-    .screen.off::after { animation: crtoff 0.45s ease-in forwards; }
-    @keyframes crtoff {
-      0% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1, 0.006); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(0, 0.006); }
-    }
-    .side {
-      position: absolute; right: 3%; top: 8%; width: 14%; height: 79%;
-      display: flex; flex-direction: column; align-items: center; gap: 4cqw;
-    }
-    .grille { width: 100%; flex: 1; background: repeating-linear-gradient(180deg, #0a0a0b 0 1cqw, #2a2a2e 1cqw 2cqw); border-radius: 1cqw; }
-    .knob { width: 6cqw; height: 6cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #777, #222 70%); box-shadow: 0 0.4cqw 0.6cqw rgba(0, 0, 0, 0.6); }
-    .led { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; background: #ff3b2f; box-shadow: 0 0 1.5cqw #ff3b2f; }
-    .tv.off .led { background: #400; box-shadow: none; }
-    .badge {
-      position: absolute; left: 4.5%; bottom: 3.5%;
-      font: 3.4cqw/1 "Fraunces", serif; letter-spacing: 0.25em; color: #9a9aa0;
-    }
-
-    /* ---------- Coffee table (foreground) ---------- */
-    .table { --x: 20; --y: 72; --w: 120; --h: 28; z-index: 3; }
-    .table .slab {
-      position: absolute; inset: 0;
-      clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
-      background:
-        repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 11px, rgba(255, 255, 255, 0.04) 11px 13px, transparent 13px 23px),
-        linear-gradient(180deg, #a06c3c, #c38b52 40%, #b07a45);
-    }
-    .table .slab::before { /* top edge highlight */
-      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3%;
-      background: linear-gradient(#e0ae74, transparent);
-    }
-    .item { position: absolute; display: block; transition: transform 160ms cubic-bezier(.2, .7, .2, 1); container-type: size; }
-    .item:hover { transform: translateY(-1cqh) rotate(var(--r, 0deg)) !important; }
-
-
-    /* ---------- TV listings guide (email) ---------- */
-    .guide {
-      left: 18%; top: 5%; width: 15%; height: 88%;
-      --r: -6deg; transform: rotate(var(--r));
-      background: #ece6da; color: #16161a;
-      box-shadow: 0.6cqw 1cqw 2cqw rgba(0, 0, 0, 0.6);
-      display: flex; flex-direction: column;
-    }
-    .guide .mast { background: #b4462f; color: #f4efe6; padding: 6cqw 7cqw 5cqw; }
-    .guide .mast b { display: block; font: 600 16cqw/0.95 "Fraunces", serif; letter-spacing: -0.02em; }
-    .guide .mast small { display: block; margin-top: 3cqw; font: 400 5.6cqw/1 "IBM Plex Mono", monospace; }
-    .guide .hed { padding: 7cqw 7cqw 0; font: 600 13cqw/0.95 "Fraunces", serif; letter-spacing: -0.02em; }
-    .guide .hed small { display: block; margin-top: 3cqw; font: 500 5.6cqw/1.2 "IBM Plex Sans", sans-serif; letter-spacing: 0; color: #6b665e; }
-    .guide .list { margin: auto 7cqw 7cqw; border-top: 0.6cqw solid #16161a; padding-top: 3cqw; font: 400 5.8cqw/1.6 "IBM Plex Mono", monospace; }
-    .guide .list span { display: block; white-space: nowrap; }
-    .guide .list span + span { border-top: 0.3cqw solid rgba(22, 22, 26, 0.2); }
-    .guide .list .go { color: #b4462f; }
-
-    /* ---------- Remote ---------- */
-    .remote {
-      left: 45%; top: 3%; width: 7.5%; height: 90%;
-      --r: 12deg; transform: rotate(var(--r));
-      background: linear-gradient(90deg, #1b1c1f, #2e2f34 45%, #1a1b1e);
-      border-radius: 40% 40% 50% 50% / 6% 6% 8% 8%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0.4cqw 0.8cqw 1.2cqw rgba(0, 0, 0, 0.55);
-    }
-    .remote .face { display: flex; flex-direction: column; align-items: center; gap: 8cqw; padding: 10cqw 12cqw; }
-    .remote:hover { transform: rotate(var(--r)) !important; }
-    .remote .ir { width: 46%; height: 7cqw; flex: none; border-radius: 3cqw; background: linear-gradient(#5a1414, #2a0707); }
-    .remote button, .remote .pad i, .remote .rock {
-      display: grid; place-items: center;
-      font: 500 9cqw/1 "IBM Plex Mono", monospace; color: #c9c9cf; font-style: normal;
-      background: #3d3e44; box-shadow: 0 0.8cqw 0 #111;
-    }
-    .remote button { position: relative; }
-    .remote button::before { content: ""; position: absolute; inset: -30%; } /* bigger tap target */
-    .remote button:active { transform: translateY(0.6cqw); box-shadow: none; }
-    .remote .pwr { align-self: flex-end; width: 26cqw; aspect-ratio: 1; border-radius: 50%; background: #a8463a; }
-    .remote .pad { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6cqw; }
-    .remote .pad i { aspect-ratio: 1.5; border-radius: 3cqw; }
-    .remote .rocks { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10cqw; margin-top: 4cqw; }
-    .remote .rock { grid-template-rows: 1fr auto 1fr; border-radius: 14cqw; padding: 2cqw 0; gap: 2cqw; }
-    .remote .rock b { font: 500 7cqw/1 "IBM Plex Mono", monospace; color: #8a8a90; }
-    .remote .rock button, .remote .rock i { display: grid; place-items: center; font-style: normal; width: 100%; aspect-ratio: 1.2; background: none; box-shadow: none; font-size: 13cqw; }
-    .remote .mute { width: 46%; aspect-ratio: 2.2; border-radius: 12cqw; background: #3e5f78; color: #e8eef2; font-size: 8cqw; }
-
-    /* ---------- Game cartridge (LinkedIn) ---------- */
-    .cart {
-      left: 63%; top: 6%; width: 17%; height: 82%;
-      --r: 5deg; transform: rotate(var(--r));
-      background: linear-gradient(90deg, #7c7d82, #96979c 30%, #8a8b90 70%, #727378);
-      clip-path: polygon(0 5%, 5% 0, 95% 0, 100% 5%, 100% 100%, 0 100%);
-      filter: drop-shadow(0.6cqw 1.2cqw 1.2cqw rgba(0, 0, 0, 0.55));
-    }
-    .cart .lbl {
-      position: absolute; left: 11%; right: 11%; top: 9%; height: 62%;
-      background: #1d2433; color: #ece6da;
-      box-shadow: 0 0 0 1.4cqw #6e6f74, inset 0 0 0 1cqw #ece6da;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 7cqw 7cqw 6cqw;
-    }
-    .cart .lbl small { font: 500 5.4cqw/1 "IBM Plex Mono", monospace; color: #8fe6d0; letter-spacing: 0.04em; }
-    .cart .lbl b { font: 600 15cqw/1 "Fraunces", serif; letter-spacing: -0.02em; }
-    .cart .lbl i { /* pixel skyline */
-      display: block; height: 10cqw; font-style: normal;
-      background:
-        linear-gradient(#b4462f 0 0) 0 100% / 12% 40% no-repeat,
-        linear-gradient(#b4462f 0 0) 12% 100% / 12% 70% no-repeat,
-        linear-gradient(#e6d6b0 0 0) 24% 100% / 12% 100% no-repeat,
-        linear-gradient(#3e5f78 0 0) 36% 100% / 12% 55% no-repeat,
-        linear-gradient(#8fe6d0 0 0) 48% 100% / 12% 85% no-repeat,
-        linear-gradient(#3e5f78 0 0) 60% 100% / 12% 40% no-repeat,
-        linear-gradient(#e6d6b0 0 0) 72% 100% / 12% 65% no-repeat,
-        linear-gradient(#b4462f 0 0) 84% 100% / 16% 30% no-repeat;
-    }
-    .cart .lbl span { font: 400 5.4cqw/1 "IBM Plex Mono", monospace; color: #b9b3a6; white-space: nowrap; }
-    .cart .grip { position: absolute; left: 8%; right: 8%; bottom: 5%; height: 16%; background: repeating-linear-gradient(180deg, #6a6b70 0 1.6cqw, #a3a4a9 1.6cqw 3.2cqw); border-radius: 1cqw; }
-
-    /* ---------- Game console in the TV stand ---------- */
-    .console {
-      position: relative; width: 82%; height: 40%;
-      background: linear-gradient(#a3a4a9, #8a8b90 30%, #6f7075);
-      border-radius: 1cqw 1cqw 0.6cqw 0.6cqw;
-      display: flex; align-items: flex-end; gap: 1.6cqw; padding: 0 2cqw 1.4cqw;
-    }
-    .console::before { /* plugged-in cartridge */
-      content: ""; position: absolute; left: 30%; width: 40%; bottom: 100%; height: 70%;
-      background: linear-gradient(#ece6da 0 0) 50% 30% / 70% 45% no-repeat, linear-gradient(90deg, #7c7d82, #96979c 40%, #727378);
-      clip-path: polygon(0 10%, 6% 0, 94% 0, 100% 10%, 100% 100%, 0 100%);
-    }
-    .console::after { content: ""; position: absolute; left: 0; right: 0; top: 34%; height: 8%; background: #2a2b2f; }
-    .console i { width: 6cqw; height: 2.6cqw; background: #2a2b2f; border-radius: 0.4cqw; }
-    .console i:first-child { background: #a8463a; }
-
-    .ring { /* coffee-cup ring stain */
-      position: absolute; left: 88%; top: 22%; width: 6%; aspect-ratio: 1.2; border-radius: 50%;
-      border: 0.4cqw solid rgba(70, 35, 10, 0.25);
-    }
-
-    /* ---------- Couch arms (viewer's own couch, fixed to the viewport corners) ---------- */
-    .arm {
-      position: absolute; bottom: calc(-10 * var(--u)); z-index: 4;
-      width: calc(22 * var(--u)); height: calc(40 * var(--u));
-      background:
-        repeating-linear-gradient(0deg, rgba(31, 95, 90, 0.55) 0 calc(0.9 * var(--u)), transparent calc(0.9 * var(--u)) calc(4 * var(--u))),
-        repeating-linear-gradient(90deg, rgba(31, 95, 90, 0.55) 0 calc(0.9 * var(--u)), transparent calc(0.9 * var(--u)) calc(4 * var(--u))),
-        repeating-linear-gradient(90deg, rgba(230, 200, 150, 0.18) 0 2px, transparent 2px calc(2 * var(--u))),
-        linear-gradient(180deg, #8a4a5c, #6b3445);
-      box-shadow: inset 0 calc(2 * var(--u)) calc(3 * var(--u)) rgba(255, 220, 200, 0.18), inset 0 calc(-6 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.5);
-      filter: blur(0.6px);
-    }
-    .arm.l { left: calc(-9 * var(--u)); border-radius: 0 calc(10 * var(--u)) 0 0; transform: rotate(8deg); }
-    .arm.r { right: calc(-9 * var(--u)); border-radius: calc(10 * var(--u)) 0 0 0; transform: rotate(-8deg); }
-    .shade-all { position: absolute; inset: 0; pointer-events: none; z-index: 5; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(20, 10, 0, 0.45)); }
-
-    /* ---------- After hours: lights off, the TV lights the room. Overrides the base colors and type above. ---------- */
-    :root{--wood-1:#232a37;--wood-2:#1b212c;--oak:#5a3d2b;--oak-dark:#3a2619;--carpet:#2c2b30;--vt:"IBM Plex Mono",ui-monospace,monospace}
-    body{background:#12151c;color:#e8e4dc}
-    .wall{background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 2px,rgba(255,255,255,.03) 2px 3px,transparent 3px calc(10*var(--u))),linear-gradient(180deg,var(--wood-2),var(--wood-1) 55%,var(--wood-2))}
-    .wall::after{background:radial-gradient(circle at 40% 40%,rgba(0,0,0,.18) 0 1px,transparent 1.6px) 0 0/5px 5px,linear-gradient(180deg,#262a33,#2e333d)}
-    .wall::before{background:#12151c}
-    .floor{background:radial-gradient(circle at 30% 40%,rgba(255,255,255,.03) 0 1px,transparent 1.5px) 0 0/5px 5px,linear-gradient(180deg,#1d1d21,var(--carpet));border-top-color:#12151c}
-    .window .pane{border-color:#3a4252;box-shadow:0 0 0 .8cqw #2c3340,0 1cqw 3cqw rgba(0,0,0,.5);background:repeating-linear-gradient(180deg,#2b3446 0 3.2cqh,#1c2230 3.2cqh 3.6cqh,rgba(0,0,0,.3) 3.6cqh 4cqh),#2b3446}
-    .window .pane::before{background:repeating-linear-gradient(180deg,transparent 0 3.2cqh,rgba(170,195,240,.55) 3.2cqh 3.45cqh,transparent 3.45cqh 4cqh)}
-    .window .pane::after{background:#3a4252}.window .sill{background:#343b48}
-    .art .frame{border-color:#3b3326;outline-color:#211c15;background:#1f2530}
-    .art rect{fill:#26303e}.art circle{fill:#e6d6b0}.art path:nth-of-type(1){fill:#34495a}.art path:nth-of-type(2){fill:#1f2f3d}.art path:nth-of-type(3){stroke:#6f8396}.art path:nth-of-type(4){fill:#e6d6b0}
-    .lamp .shade{background:linear-gradient(90deg,#3d3a36,#4e4a44 45%,#36332f)}.lamp .shade::after{display:none}
-    .lamp .pole{background:#3a3226}.lamp .base{background:#2e281f}
-    .plant .pot{background:linear-gradient(90deg,#2e2724,#3d3430 45%,#2a2421)}.plant .leaf{background:linear-gradient(90deg,#1c3326,#2b4a37 50%,#19301f)}
-    .stand .top{background:linear-gradient(#6a4a35,var(--oak))}
-    .table .slab{background:repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 2px,transparent 2px 11px),linear-gradient(180deg,#3e2a1d,#56392a 40%,#4a3123)}
-    .table .slab::before{background:linear-gradient(rgba(140,200,230,.25),transparent)}
-    .shade-all{background:radial-gradient(ellipse 60% 55% at 50% 30%,rgba(130,190,220,.13),transparent 70%),radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(4,6,12,.6))}
-    .arm{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 calc(.9*var(--u)),transparent calc(.9*var(--u)) calc(4*var(--u))),linear-gradient(180deg,#2c2d33,#1d1e22)}
-    .badge{font:500 3.2cqw/1 "IBM Plex Sans",sans-serif;letter-spacing:.3em;color:#7d7d84}
-    .osd{color:#bdf2e3;text-shadow:0 0 1cqw rgba(140,230,210,.7),.3cqw .3cqw 0 #000;font-size:6cqw}
-    .nosignal{font-size:5.4cqw}.vcr .clock{color:#8fe6d0;text-shadow:0 0 1cqw rgba(143,230,208,.7)}
-    .sound{font-size:4.4cqw;background:rgba(10,14,20,.85);border-color:#bdf2e3;color:#bdf2e3}
-
-    /* ---------- Christmas ---------- */
-    .tree { --x: 127; --y: 33; --w: 26; --h: 45; z-index: 1; }
-    .tree .tier {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
-      background: linear-gradient(90deg, #142a1d, #24442f 45%, #18301f);
-    }
-    .tree .tier:nth-of-type(1) { top: 6%; width: 52%; height: 30%; }
-    .tree .tier:nth-of-type(2) { top: 22%; width: 74%; height: 34%; }
-    .tree .tier:nth-of-type(3) { top: 42%; width: 96%; height: 40%; }
-    .tree .trunk { position: absolute; left: 45%; width: 10%; top: 80%; height: 10%; background: #2e2116; }
-    .tree .skirt { position: absolute; left: 22%; right: 22%; bottom: 0; height: 8%; border-radius: 50% 50% 0 0; background: #7a2e22; }
-    .tree .star {
-      position: absolute; left: 50%; top: 0; width: 14cqw; aspect-ratio: 1; transform: translate(-50%, -30%);
-      background: #f3e2b4; filter: drop-shadow(0 0 3cqw rgba(255, 224, 150, 0.9));
-      clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    }
-    .tree em, .lights em {
-      position: absolute; width: 4cqw; aspect-ratio: 1; border-radius: 50%;
-      background: var(--c); box-shadow: 0 0 2cqw 0.6cqw var(--c);
-    }
-    .tree em { left: var(--x); top: var(--y); }
-    .tree .orn { width: 6cqw; box-shadow: inset -1cqw -1cqw 0 rgba(0, 0, 0, 0.35); }
-    .lights { --x: -100; --y: 2.6; --w: 360; --h: 4; z-index: 1; }
-    .lights::before { /* draped wire */
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 50% 100% at 50% 0, transparent 70%, #0c0e12 72% 80%, transparent 82%) 0 0 / calc(8 * var(--u)) 100% repeat-x;
-    }
-    .lights em { width: calc(0.9 * var(--u)); top: 70%; left: calc(var(--i) * 8 * var(--u) + 3.55 * var(--u)); box-shadow: 0 0 calc(1.2 * var(--u)) calc(0.3 * var(--u)) var(--c); }
-    .wreath {
-      position: absolute; left: 50%; top: 18%; width: 46%; aspect-ratio: 1; transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, transparent 38%, #1d3a27 40% 64%, transparent 66%), radial-gradient(circle, transparent 36%, #2b4a37 44% 60%, transparent 70%);
-    }
-    .wreath::before { content: ""; position: absolute; left: 50%; bottom: 4%; width: 26%; height: 16%; transform: translateX(-50%); background: #a8463a; clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 50% 55%, 0 100%); }
-    .wreath::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 20% 30%, #a8463a 0 4%, transparent 5%), radial-gradient(circle at 80% 22%, #a8463a 0 4%, transparent 5%), radial-gradient(circle at 88% 62%, #e6d6b0 0 3.5%, transparent 4.5%), radial-gradient(circle at 12% 70%, #e6d6b0 0 3.5%, transparent 4.5%); }
-
-    /* ---------- Portrait: rearrange onto a 100 x 216 stage (fills a 390 x 844 phone) ---------- */
-    @media (max-aspect-ratio: 5/6) {
-      :root { --u: min(100vw / 100, 1dvh * 100 / 216); }
-      .stage { width: calc(100 * var(--u)); height: calc(216 * var(--u)); }
-      .wall { bottom: calc(100% - 116 * var(--u)); }
-      .wall::before { top: calc(100vh + 5 * var(--u)); }
-      .wall::after { height: calc(100vh + 5 * var(--u)); }
-      .floor { top: calc(116 * var(--u)); }
-      .window { --x: 6; --y: 14; --w: 30; --h: 26; }
-      .art { --x: 62; --y: 16; --w: 30; --h: 22; }
-      .lamp, .plant, .art { display: none; }
-      .tree { --x: 64; --y: 14; --w: 40; --h: 104; }
-      .lights { --y: 6; }
-      .tv { --x: 6; --y: 50; --w: 88; --h: 72.3; }
-      .ears i { height: 18cqw; }
-      .stand { --x: 4; --y: 119; --w: 92; --h: 22; }
-      .table { --x: -4; --y: 136; --w: 108; --h: 80; }
-      .guide { left: 9%; top: 16%; width: 30%; height: 58%; }
-      .remote { left: 45%; top: 12%; width: 13%; height: 62%; --r: 6deg; }
-      .cart { left: 64%; top: 16%; width: 27%; height: 38%; --r: 4deg; }
-      .ring { display: none; }
-      .arm { width: calc(14 * var(--u)); height: calc(40 * var(--u)); bottom: calc(-26 * var(--u)); }
-      .arm.l { left: calc(-10 * var(--u)); }
-      .arm.r { right: calc(-10 * var(--u)); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
+    .marquee { overflow: hidden; white-space: nowrap; background: #000080; border: 2px inset #8888ff; margin: 14px 0; }
+    .marquee span { display: inline-block; padding: 4px 0 4px 100%; animation: scroll 14s linear -5s infinite; font: bold 15px Arial, sans-serif; color: #0f0; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    .signs { display: flex; justify-content: center; align-items: flex-end; gap: 14px; margin: 18px 0 6px; }
+    .blink { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { visibility: hidden; } }
+    .beacon { animation: flash .6s steps(1) infinite; }
+    @keyframes flash { 50% { fill: #7a3b00; } }
+    .shovel { transform-origin: 66px 56px; animation: dig .9s ease-in-out infinite alternate; }
+    @keyframes dig { from { transform: rotate(-14deg); } to { transform: rotate(12deg); } }
+    .dirt { animation: toss .9s ease-in infinite; }
+    @keyframes toss { 0% { transform: translate(0,0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(18px,-22px); opacity: 0; } }
+    p { margin: 10px 0; font-size: 18px; }
+    .red { color: #ff4040; font-weight: bold; }
+    table.links { margin: 18px auto; border: 3px outset #c0c0c0; background: #c0c0c0; border-spacing: 4px; }
+    table.links td { background: #c0c0c0; border: 2px outset #fff; padding: 0; }
+    table.links a { display: flex; align-items: center; gap: 8px; padding: 8px 14px; color: #00e; font: bold 17px Arial, sans-serif; }
+    table.links a:visited { color: #551a8b; }
+    table.links a:active { color: #f00; }
+    .spin { animation: spin 2s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    hr { border: 0; height: 4px; margin: 20px 0; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet); }
+    .counter { display: inline-flex; gap: 2px; padding: 3px; background: #222; border: 2px inset #666; vertical-align: middle; }
+    .counter b { width: 20px; padding: 2px 0; background: linear-gradient(#000 0 48%, #1a1a1a 48% 52%, #000 52%); color: #3f3; font: bold 20px "Courier New", monospace; }
+    .small { font: 12px Arial, sans-serif; color: #aaa; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0; }
+    .badge { width: 88px; height: 31px; display: grid; place-items: center; font: bold 9px/1.05 Verdana, Arial, sans-serif; text-align: center; border: 1px solid #fff; }
+    .ring { font: 13px Arial, sans-serif; margin-top: 12px; color: #ccc; }
+    .ring a { color: #8cf; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .marquee span { padding-left: 0; } }
   </style>
 </head>
 <body>
-  <h1 class="sr">Travis Yeager</h1>
-
-  <div class="room">
-  <main class="stage">
-    <div class="wall" aria-hidden="true"></div>
-    <div class="floor" aria-hidden="true"></div>
-
-    <div class="o window" aria-hidden="true"><div class="pane"></div><div class="sill"></div><div class="wreath"></div></div>
-
-    <div class="o art" aria-hidden="true">
-      <div class="frame">
-        <svg viewBox="0 0 120 80" preserveAspectRatio="none">
-          <rect width="120" height="80" fill="#f6d9b8"/>
-          <circle cx="78" cy="44" r="22" fill="#f08a5d"/>
-          <path d="M0 58 Q30 40 60 56 T120 50 V80 H0Z" fill="#3e8e8a"/>
-          <path d="M0 66 Q40 54 80 66 T120 62 V80 H0Z" fill="#2b5f73"/>
-          <path d="M14 16 L30 16 M20 24 L44 24" stroke="#c2185b" stroke-width="2.5"/>
-          <path d="M96 12 l8 8 l-8 8 l-8 -8z" fill="#ffd166"/>
-        </svg>
-      </div>
+  <div class="tape" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="signs" aria-hidden="true">
+      <!-- beacon -->
+      <svg width="54" height="70" viewBox="0 0 54 70"><rect x="8" y="52" width="38" height="14" fill="#333"/><rect x="8" y="52" width="38" height="5" fill="#555"/><path d="M12 52 Q12 18 27 18 Q42 18 42 52Z" class="beacon" fill="#ff9a00"/><path d="M18 46 Q18 26 27 25" stroke="#fff8" stroke-width="3" fill="none"/></svg>
+      <!-- digging worker sign -->
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <polygon points="70,5 135,70 70,135 5,70" fill="#ffd400" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="58" cy="42" r="7" fill="#111"/>
+        <path d="M49 38 h18 v-3 q-9 -8 -18 0z" fill="#111"/>
+        <path d="M60 50 l4 26 M64 76 l-12 22 M64 76 l12 20" stroke="#111" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <g class="shovel"><path d="M61 56 l12 6" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M68 54 L90 98" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M85 97 l10 -5 l5 10 q-7 5 -14 1z" fill="#111"/></g>
+        <circle class="dirt" cx="96" cy="100" r="2.5" fill="#111"/>
+        <path d="M86 108 q12 -12 24 0z" fill="#111"/>
+      </svg>
+      <!-- barricade -->
+      <svg width="70" height="60" viewBox="0 0 70 60"><defs><pattern id="st" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#fff"/><rect x="6" width="6" height="12" fill="#e01"/></pattern></defs><rect x="8" y="22" width="6" height="36" fill="#999"/><rect x="56" y="22" width="6" height="36" fill="#999"/><rect x="2" y="14" width="66" height="14" fill="url(#st)" stroke="#000"/><circle cx="12" cy="9" r="5" class="beacon" fill="#ff9a00"/><circle cx="58" cy="9" r="5" class="beacon" fill="#ff9a00" style="animation-delay:.3s"/></svg>
     </div>
 
-    <div class="o lights" aria-hidden="true"><em style="--i:0;--c:#e05a47"></em><em style="--i:1;--c:#f3d27a"></em><em style="--i:2;--c:#8fe6d0"></em><em style="--i:3;--c:#f4efe6"></em><em style="--i:4;--c:#e05a47"></em><em style="--i:5;--c:#f3d27a"></em><em style="--i:6;--c:#8fe6d0"></em><em style="--i:7;--c:#f4efe6"></em><em style="--i:8;--c:#e05a47"></em><em style="--i:9;--c:#f3d27a"></em><em style="--i:10;--c:#8fe6d0"></em><em style="--i:11;--c:#f4efe6"></em><em style="--i:12;--c:#e05a47"></em><em style="--i:13;--c:#f3d27a"></em><em style="--i:14;--c:#8fe6d0"></em><em style="--i:15;--c:#f4efe6"></em><em style="--i:16;--c:#e05a47"></em><em style="--i:17;--c:#f3d27a"></em><em style="--i:18;--c:#8fe6d0"></em><em style="--i:19;--c:#f4efe6"></em><em style="--i:20;--c:#e05a47"></em><em style="--i:21;--c:#f3d27a"></em><em style="--i:22;--c:#8fe6d0"></em><em style="--i:23;--c:#f4efe6"></em><em style="--i:24;--c:#e05a47"></em><em style="--i:25;--c:#f3d27a"></em><em style="--i:26;--c:#8fe6d0"></em><em style="--i:27;--c:#f4efe6"></em><em style="--i:28;--c:#e05a47"></em><em style="--i:29;--c:#f3d27a"></em><em style="--i:30;--c:#8fe6d0"></em><em style="--i:31;--c:#f4efe6"></em><em style="--i:32;--c:#e05a47"></em><em style="--i:33;--c:#f3d27a"></em><em style="--i:34;--c:#8fe6d0"></em><em style="--i:35;--c:#f4efe6"></em><em style="--i:36;--c:#e05a47"></em><em style="--i:37;--c:#f3d27a"></em><em style="--i:38;--c:#8fe6d0"></em><em style="--i:39;--c:#f4efe6"></em><em style="--i:40;--c:#e05a47"></em><em style="--i:41;--c:#f3d27a"></em><em style="--i:42;--c:#8fe6d0"></em><em style="--i:43;--c:#f4efe6"></em><em style="--i:44;--c:#e05a47"></em></div>
-<div class="o tree" aria-hidden="true"><i class="tier"></i><i class="tier"></i><i class="tier"></i><span class="trunk"></span><span class="skirt"></span><span class="star"></span><em style="--x:30%;--y:30%;--c:#f3d27a"></em><em style="--x:56%;--y:40%;--c:#e05a47"></em><em style="--x:42%;--y:52%;--c:#8fe6d0"></em><em style="--x:24%;--y:62%;--c:#f4efe6"></em><em style="--x:64%;--y:58%;--c:#f3d27a"></em><em style="--x:50%;--y:68%;--c:#e05a47"></em><em style="--x:14%;--y:76%;--c:#8fe6d0"></em><em style="--x:36%;--y:74%;--c:#f3d27a"></em><em style="--x:78%;--y:74%;--c:#f4efe6"></em><em style="--x:60%;--y:78%;--c:#8fe6d0"></em><em style="--x:46%;--y:20%;--c:#f4efe6"></em><em class="orn" style="--x:38%;--y:40%;--c:#a8463a"></em><em class="orn" style="--x:58%;--y:50%;--c:#e6d6b0"></em><em class="orn" style="--x:30%;--y:66%;--c:#3e5f78"></em><em class="orn" style="--x:70%;--y:68%;--c:#a8463a"></em><em class="orn" style="--x:46%;--y:78%;--c:#e6d6b0"></em></div>
-    <div class="o lamp" aria-hidden="true"><div class="shade"></div><div class="pole"></div><div class="base"></div></div>
+    <h1>UNDER CONSTRUCTION</h1>
+    <p class="blink red">!!! PARDON OUR DUST !!!</p>
 
-    <div class="o plant" aria-hidden="true">
-      <i class="leaf" style="--r:-38deg"></i><i class="leaf" style="--r:-18deg;height:56%"></i>
-      <i class="leaf" style="--r:2deg;height:62%"></i><i class="leaf" style="--r:22deg;height:54%"></i>
-      <i class="leaf" style="--r:42deg"></i>
-      <div class="pot"></div>
+    <div class="marquee"><span>*** Welcome to Travis Yeager's Home Page on the World Wide Web *** There is nothing here yet *** Thank you for visiting *** Please sign my... actually there is no guestbook ***</span></div>
+
+    <p>Hi, I'm <b>Travis</b>. This is my home page.</p>
+    <p>It has <span class="red">nothing on it yet.</span> I'm being honest with you. There is no "coming soon." There is only this page, and these two links:</p>
+
+    <table class="links" role="presentation"><tr>
+      <td><a class="js-mail" href="#contact">
+        <svg class="spin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffd400" stroke="#000"/><text x="12" y="17" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="15" fill="#000">@</text></svg>
+        E-Mail Me!</a></td>
+      <td><a href="https://www.linkedin.com/in/traviswyeager/" rel="me noopener" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" fill="#fff" stroke="#000"/><circle cx="8" cy="11" r="3" fill="#00e"/><path d="M3 18 q5 -6 10 0" fill="#00e"/><rect x="14" y="8" width="7" height="2" fill="#000"/><rect x="14" y="12" width="5" height="2" fill="#000"/></svg>
+        My LinkedIn</a></td>
+    </tr></table>
+
+    <hr>
+    <p>You are visitor number <span class="counter" id="counter" aria-label="visitor counter"></span></p>
+    <p class="small">(Counter may be exaggerated. Last updated: <span id="upd"></span>)</p>
+    <div class="badges" aria-hidden="true">
+      <div class="badge" style="background:#008080">BEST VIEWED<br>AT 800 x 600</div>
+      <div class="badge" style="background:#800080">MADE WITH<br>NOTEPAD</div>
+      <div class="badge" style="background:#000;color:#0f0">100% HTML<br>NO FRAMES</div>
+      <div class="badge" style="background:#c00">Y2K<br>COMPLIANT</div>
     </div>
-
-    <div class="o stand" aria-hidden="true">
-      <div class="top"></div>
-      <div class="body">
-        <div class="bay"><div class="vcr"><span class="slot"></span><span class="clock">12:00</span></div></div>
-        <div class="bay"><div class="console"><i></i><i></i></div></div>
-      </div>
-    </div>
-
-    <section class="o tv" id="tv" aria-label="Television playing old music videos">
-      <div class="ears" aria-hidden="true"><i></i><i></i><b></b></div>
-      <div class="cab"></div>
-      <div class="bezel">
-        <div class="screen" id="screen">
-          <div class="yt"><div id="player"></div></div>
-          <canvas class="snow" id="snow" width="160" height="120" aria-hidden="true"></canvas>
-          <div class="nosignal" aria-hidden="true">NO SIGNAL<small>CH 03 &middot; AWAITING TAPE</small></div>
-          <div class="osd" id="osd" aria-hidden="true">CH 03</div>
-          <button class="sound" id="sound" type="button">&#9654; TAP FOR SOUND</button>
-          <div class="glass" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="side" aria-hidden="true"><div class="grille"></div><div class="knob"></div><div class="knob"></div><div class="led"></div></div>
-      <div class="badge" aria-hidden="true">YEAGERVISION</div>
-    </section>
-
-    <div class="o table">
-      <div class="slab" aria-hidden="true"></div>
-      <span class="ring" aria-hidden="true"></span>
-
-      <a class="item guide js-mail" href="#contact" aria-label="Email Travis">
-        <span class="mast" aria-hidden="true"><b>Channel 3 Weekly</b><small>Nov 28 &ndash; Dec 4 &middot; 75&cent;</small></span>
-        <span class="hed" aria-hidden="true">Travis Yeager<small>Tonight on Channel 3</small></span>
-        <span class="list" aria-hidden="true"><span>8:00 Drop me a line</span><span class="go">8:30 Write in &rarr;</span></span>
-      </a>
-
-      <div class="item remote" role="group" aria-label="TV remote">
-        <span class="face">
-        <span class="ir" aria-hidden="true"></span>
-        <button class="pwr" id="pwr" type="button" aria-label="Power"></button>
-        <span class="pad" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i></i><i>0</i><i></i></span>
-        <span class="rocks">
-          <span class="rock" aria-hidden="true"><i>+</i><b>VOL</b><i>&minus;</i></span>
-          <span class="rock"><button id="chup" type="button" aria-label="Next video">+</button><b aria-hidden="true">CH</b><button id="chdn" type="button" aria-label="Previous video">&minus;</button></span>
-        </span>
-        <button class="mute" id="mute" type="button" aria-label="Toggle sound">MUTE</button>
-        </span>
-      </div>
-
-      <a class="item cart" href="https://www.linkedin.com/in/traviswyeager/" rel="me noopener" aria-label="Travis Yeager on LinkedIn">
-        <span class="lbl" aria-hidden="true"><small>1 PLAYER</small><b>LinkedIn</b><i></i><span>Travis Yeager</span></span>
-        <span class="grip" aria-hidden="true"></span>
-      </a>
-    </div>
-  </main>
-
-  <div class="arm l" aria-hidden="true"></div>
-  <div class="arm r" aria-hidden="true"></div>
-  <div class="shade-all" aria-hidden="true"></div>
+    <div class="ring">[ <a href="#" aria-disabled="true">&lt;&lt; Prev</a> | Travis's Webring of One | <a href="#" aria-disabled="true">Next &gt;&gt;</a> ]</div>
   </div>
-
-  <noscript><p style="position:fixed;left:0;right:0;bottom:0;padding:12px;background:#000;text-align:center;font-family:monospace;z-index:9">me [at] travisyeager [dot] com</p></noscript>
-
+  <div class="tape" aria-hidden="true" style="margin-top:20px"></div>
   <script>
-    /* =====================  CONFIG  =====================
-       Paste your YouTube playlist ID here. It's the part after "list=" in the
-       playlist URL, e.g. https://www.youtube.com/playlist?list=PLxxxxxxxx */
-    var PLAYLIST_ID = "PLrMFSx8niZy4MLDUlKF_7Q7znjLxnptCE";
-    var SHUFFLE = true;
-    /* ==================================================== */
-
-    // Preview override: ?list=PLAYLIST_ID in the page URL beats the config above.
-    var urlList = new URLSearchParams(location.search).get("list");
-    if (urlList && /^[\w-]{10,64}$/.test(urlList)) PLAYLIST_ID = urlList;
-
-    // Email is assembled at runtime so scrapers reading raw markup don't find it.
     (function () {
       var parts = ["moc", "regaeysivart", "em"];
       var rev = function (s) { return s.split("").reverse().join(""); };
@@ -653,114 +127,13 @@
         a.setAttribute("title", addr);
       });
     })();
-
+    // Fake hit counter: fixed base + this browser's own visits.
     (function () {
-      var screen = document.getElementById("screen");
-      var tv = document.getElementById("tv");
-      var osd = document.getElementById("osd");
-      var soundBtn = document.getElementById("sound");
-      var canvas = document.getElementById("snow");
-      var ctx = canvas.getContext("2d");
-      var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var player = null, ready = false, on = true, muted = true, ch = 3, osdTimer, skips = 0;
-
-      // Static: redraw random grey pixels ~24 times a second, only while visible.
-      var img = ctx.createImageData(canvas.width, canvas.height), last = 0;
-      function snow(t) {
-        var visible = !screen.classList.contains("live") || screen.classList.contains("flick");
-        if (visible && on && t - last > 40) {
-          last = t;
-          var d = img.data;
-          for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
-          ctx.putImageData(img, 0, 0);
-        }
-        if (!still) requestAnimationFrame(snow);
-      }
-      requestAnimationFrame(snow);
-
-      function showOsd(text, ms) {
-        osd.textContent = text;
-        osd.classList.remove("hide");
-        clearTimeout(osdTimer);
-        osdTimer = setTimeout(function () { osd.classList.add("hide"); }, ms || 2200);
-      }
-      function flick() {
-        screen.classList.add("flick");
-        setTimeout(function () { screen.classList.remove("flick"); }, 350);
-      }
-
-      var configured = PLAYLIST_ID && PLAYLIST_ID.indexOf("PASTE_") !== 0;
-      if (!configured) {
-        screen.classList.add("nosig");
-        soundBtn.hidden = true;
-      } else {
-        window.onYouTubeIframeAPIReady = function () {
-          player = new YT.Player("player", {
-            host: "https://www.youtube-nocookie.com",
-            playerVars: {
-              listType: "playlist", list: PLAYLIST_ID,
-              autoplay: 1, mute: 1, playsinline: 1, controls: 0, disablekb: 1,
-              rel: 0, iv_load_policy: 3, fs: 0, loop: 1
-            },
-            events: {
-              onReady: function () {
-                ready = true;
-                player.mute();
-                if (SHUFFLE) player.setShuffle(true);
-                player.setLoop(true);
-                player.playVideo();
-              },
-              onStateChange: function (e) {
-                if (e.data === YT.PlayerState.PLAYING) {
-                  skips = 0;
-                  if (!screen.classList.contains("live")) showOsd("CH " + String(ch).padStart(2, "0"));
-                  screen.classList.add("live");
-                } else if (e.data === YT.PlayerState.BUFFERING || e.data === YT.PlayerState.UNSTARTED) {
-                  screen.classList.remove("live");
-                }
-              },
-              // Music videos often get deleted, block embedding or are region-locked; skip to the next one.
-              // This can fire before onReady, so don't gate it on `ready`. Cap retries so a dead playlist can't spin forever.
-              onError: function () {
-                screen.classList.remove("live");
-                if (++skips <= 25) setTimeout(function () { player.nextVideo(); }, 400);
-              }
-            }
-          });
-        };
-        var s = document.createElement("script");
-        s.src = "https://www.youtube.com/iframe_api";
-        document.head.appendChild(s);
-      }
-
-      function setMuted(m) {
-        muted = m;
-        soundBtn.hidden = !m || !configured;
-        if (!ready) return;
-        if (m) { player.mute(); showOsd("MUTE"); }
-        else { player.unMute(); player.setVolume(80); player.playVideo(); showOsd("VOL ███████░░"); }
-      }
-      function power() {
-        on = !on;
-        screen.classList.toggle("off", !on);
-        tv.classList.toggle("off", !on);
-        if (ready) on ? player.playVideo() : player.pauseVideo();
-        if (on) { flick(); showOsd("CH " + String(ch).padStart(2, "0")); }
-      }
-      function channel(dir) {
-        if (!on) return power();
-        flick();
-        ch = ((ch - 2 + dir + 98) % 98) + 2; // stays in 02..99 like a real dial
-        showOsd("CH " + String(ch).padStart(2, "0"));
-        if (ready) dir > 0 ? player.nextVideo() : player.previousVideo();
-      }
-
-      soundBtn.addEventListener("click", function () { setMuted(false); });
-      document.getElementById("mute").addEventListener("click", function () { if (configured) setMuted(!muted); });
-      document.getElementById("pwr").addEventListener("click", power);
-      document.getElementById("chup").addEventListener("click", function () { channel(1); });
-      document.getElementById("chdn").addEventListener("click", function () { channel(-1); });
-      showOsd("CH 03", 3000);
+      var n = 0;
+      try { n = (+localStorage.getItem("hits") || 0) + 1; localStorage.setItem("hits", n); } catch (e) { n = 1; }
+      var s = String(1337 + n).padStart(6, "0");
+      document.getElementById("counter").innerHTML = s.split("").map(function (d) { return "<b>" + d + "</b>"; }).join("");
+      document.getElementById("upd").textContent = new Date(document.lastModified).toLocaleDateString();
     })();
   </script>
 </body>
